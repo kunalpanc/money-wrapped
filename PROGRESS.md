@@ -12,7 +12,7 @@ Code: https://github.com/kunalpanc/money-wrapped (private)
 - [x] **3. Stats engine** + sample data demo
 - [x] **4. Slides UI**: story viewer, 13 slides, nice/savage, animations
 - [x] **5. Export and share**: 1080×1920 PNGs, save one or all, share on phones
-- [ ] 6. Polish
+- [x] **6. Polish**: bank guide, privacy page, errors, back button, speed
 - [ ] 7. Launch check
 
 ## Done in Milestone 2
@@ -61,9 +61,19 @@ Code: https://github.com/kunalpanc/money-wrapped (private)
 - Fixed: very long numbers (like $83,353) touched the edge of the slide.
 - **215 tests** pass. Checked at 390px and 360px.
 
+## Done in Milestone 6
+
+- **"How to get your file" page** (`/#how-to`): 4 general tips plus tap-to-open steps for Chase, Bank of America, Wells Fargo, Capital One (and Discover), Amex, Apple Card, and "other banks". Steps live in `src/data/bankGuides.ts`, which you can edit. Linked from the landing page, the upload screen, and every file error.
+- **Privacy page** (`/#privacy`): plain English, covers what we count (Vercel page views, no cookies), the not-financial-advice note, and a "check it yourself" tip (turn on airplane mode after the page loads and it all still works).
+- **Phone Back button / back swipe** now moves between screens instead of leaving the site.
+- **Errors**: a file that can't be opened shows a message instead of getting stuck on "Reading…". Every file error links to the bank guide. If anything crashes, a friendly "Start over" screen appears instead of a blank page.
+- **Link previews**: title and description tags for when the link is pasted in a bio or text. iPhone notch/home-bar spacing handled.
+- **Speed check** (Lighthouse, Google's tool, set to a mid-range phone on slow 4G): **score 99–100, page fully visible in 1.4–1.6 seconds**, 131 KB total. Fixed one issue: the headline used to fade in from invisible, which made the page "count" as loaded later (3.3s → 1.6s).
+- Checked every screen at 360px and 390px: no sideways scrolling.
+
 ## Next
 
-Milestone 6: polish. That means the "How to get your file" page with steps for each bank, a privacy page, plain-English errors everywhere, testing on real phones, and a speed check.
+Milestone 7: launch check (go through the launch checklist, network check with an explanation, real phone tests, real bank files).
 
 ## Decisions I made (tell me if you disagree)
 
@@ -87,6 +97,8 @@ Milestone 6: polish. That means the "How to get your file" page with steps for e
 15. **No .zip for "save all".** Phones can't open zip files easily, so on phones we use the share menu; computers download the images one by one (the browser may ask once to allow multiple downloads).
 16. **Shared images don't include a link or caption.** On iPhone, adding text to a share can hide the "Save Image" option. The watermark carries the site name instead.
 
+17. **Bank guide steps are written from how these sites usually work, not checked live** (I can't sign into banks). Banks rename buttons often. If a friend says a step is wrong, fix the words in `src/data/bankGuides.ts`.
+
 ## Unsure about: please check against real exports
 
 When you have real files (with personal info removed), these are what I most want to verify:
@@ -103,6 +115,8 @@ When you have real files (with personal info removed), these are what I most wan
 10. **The exact wording of card payments** in checking accounts ("Payment to Chase card ending in 1234", "APPLECARD GSBANK PAYMENT", etc.). If one slips through, spending gets counted twice, so this matters most.
 
 ## Open questions
+
+- **Link preview image.** Once the domain is final, add a picture for link previews (needs the full web address).
 
 - **Please test sharing on your actual phone.** I can't open a real iPhone/Android share menu from here, so this is the one part I couldn't check myself.
 
