@@ -1,0 +1,10 @@
+Transaction Date,Clearing Date,Description,Merchant,Category,Type,Amount (USD),Purchased By
+12/24/2026,12/25/2026,"DOORDASH*SWEETGREEN 855-973-1040 CA USA",DoorDash,Restaurants,Purchase,24.75,Jane Doe
+12/20/2026,12/20/2026,"ACH DEPOSIT INTERNET TRANSFER FROM ACCOUNT ENDING IN 1234",Payment,Payment,Payment,-300.00,Jane Doe
+12/11/2026,12/12/2026,"WALMART.COM 8009256278 BENTONVILLE AR",Walmart,Shopping,Purchase,56.32,Jane Doe
+11/15/2026,11/15/2026,"APPLE.COM/BILL ONE APPLE PARK WAY 866-712-7753 CUPERTINO 95014 CA USA",Apple Services,Other,Purchase,9.99,Jane Doe
+10/01/2026,10/01/2026,"DAILY CASH ADJUSTMENT",Daily Cash Adjustment,Other,Daily Cash Adjustment,-1.20,Jane Doe
+09/15/2026,09/16/2026,"UBER *TRIP HELP.UBER.COM 94103 CA USA",Uber,Transportation,Credit,-5.00,Jane Doe
+09/14/2026,09/15/2026,"UBER *TRIP HELP.UBER.COM 94103 CA USA",Uber,Transportation,Purchase,22.10,Jane Doe
+04/04/2026,04/05/2026,"CORNER TAVERN 123 MAIN ST AUSTIN 78701 TX USA",Corner Tavern,Alcohol,Purchase,41.00,Jane Doe
+02/02/2026,02/02/2026,"MONTHLY INSTALLMENTS (1 OF 12)",Apple,Other,Installment,83.25,Jane Doe

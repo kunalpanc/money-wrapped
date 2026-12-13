@@ -1,0 +1,8 @@
+Account Number,Transaction Description,Transaction Date,Transaction Type,Transaction Amount,Balance
+1234,Debit Card Purchase - SAFEWAY #1234 OAKLAND CA,12/08/26,Debit,58.90,1941.10
+1234,Deposit from ACME CORP PAYROLL,12/01/26,Credit,2000.00,2000.00
+1234,Withdrawal to CAPITAL ONE CARD PAYMENT,11/20/26,Debit,300.00,0.00
+1234,Debit Card Purchase - LYFT RIDE SUN 5PM,11/02/26,Debit,17.25,300.00
+1234,Zelle money sent to JORDAN,10/10/26,Debit,25.00,317.25
+1234,Debit Card Purchase - DUNKIN #345678 BOSTON MA,03/03/26,Debit,4.89,342.25
+1234,Monthly Interest Paid,01/31/26,Credit,0.42,347.14
