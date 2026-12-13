@@ -179,7 +179,9 @@ export function computeStats(txns: Txn[], year: number, random = Math.random): S
   const subscriptions = findSubscriptions(txns, lastDate)
 
   // Biggest purchase
-  const biggestPurchase = purchases.reduce((a, b) => (b.amount > a.amount ? b : a))
+  // Biggest purchase skips bills too ("Your biggest purchase: rent" isn't a fun slide), unless bills are all there is.
+  const funPurchases = purchases.filter((t) => t.category !== 'Bills and utilities')
+  const biggestPurchase = (funPurchases.length ? funPurchases : purchases).reduce((a, b) => (b.amount > a.amount ? b : a))
 
   // Months and weekdays
   const months = MONTH_NAMES.map((name, i) => ({

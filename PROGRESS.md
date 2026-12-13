@@ -10,7 +10,7 @@ Code: https://github.com/kunalpanc/money-wrapped (private)
 - [x] **1. Setup**: Vite + React + TS, Tailwind, folders, README, landing page, live on Vercel
 - [x] **2. Parsing**: sample CSVs, bank detection, column mapper, cleaning, tests
 - [x] **3. Stats engine** + sample data demo
-- [ ] 4. Slides UI
+- [x] **4. Slides UI**: story viewer, 13 slides, nice/savage, animations
 - [ ] 5. Export and share
 - [ ] 6. Polish
 - [ ] 7. Launch check
@@ -36,9 +36,20 @@ Code: https://github.com/kunalpanc/money-wrapped (private)
 - The Behind the scenes screen now shows each slide's numbers as text, so you can check the math.
 - **188 tests** pass.
 
+## Done in Milestone 4
+
+- **Vibe picker** (Nice 😇 / Savage 😈) after sample data or Continue. Same numbers, different wording. You can flip vibes on the last slide.
+- **Story viewer**: full screen, 9:16. Tap right = next, tap left = back, swipe either way, **press and hold to pause**, arrow keys on a computer. Progress bar on top, auto-advances (6–8 seconds a slide), ✕ to close. Watermark at the bottom of every slide.
+- **13 slides**: intro, total, top category, #1 spot, top 5, food delivery, coffee (falls back to fast food), subscriptions, biggest purchase, priciest month + busiest day, money personality, "if you had invested it" (with the not-financial-advice note), and a summary card with 4 stats. Slides without enough data are skipped (a tiny file gets 7 slides).
+- **All the wording is in `src/data/copy.ts`**: 6–7 nice and 6–7 savage lines per slide, plus 2 nice and 2 savage descriptions per personality. Edit freely. A test checks every line fills in correctly and blocks words like "broke", "debt" or "poor".
+- **Design**: a different color theme per slide (`src/lib/themes.ts`), floating shapes, numbers that count up, text that slides in. Plain CSS animations, no extra library. Every size is relative to the slide's width, so it looks the same on a 360px phone and will export cleanly at 1080×1920 in Milestone 5.
+- **Paywall switch ready**: `src/lib/unlock.ts`. Turn on `PAYWALL.lockSavageMode` in `src/config.ts` and Savage shows a 🔒. Nothing is locked today.
+- **"See every transaction"** link on the last slide (the old Behind the scenes screen, kept so people can check the math).
+- **213 tests** pass. Checked at 390px and 360px.
+
 ## Next
 
-Milestone 4: the story slides (full screen, swipe/tap, progress bar, nice/savage text, animations, count-up numbers).
+Milestone 5: export and share (download this slide / all slides as 1080×1920 PNGs, Web Share API on phones).
 
 ## Decisions I made (tell me if you disagree)
 
@@ -54,6 +65,10 @@ Milestone 4: the story slides (full screen, swipe/tap, progress bar, nice/savage
 9. **Subscriptions only look at subscription-type categories** (streaming, apps, gyms, shopping, entertainment). Phone, internet and utility bills don't count as subscriptions.
 10. **Busiest day of the week = the day with the most money spent** (not the most purchases).
 11. **"If you had invested it" shows "invested every year"** (Kunal decided, Dec 13): this year's amount invested at the start of each of the next 10 years at 8%. Demo: $5,328 → about $83,350. Switch with `INVEST.mode` in `src/lib/stats.ts`.
+
+12. **Biggest purchase skips bills** too (rent would win every time), unless bills are all there is.
+13. **Coffee slide shows your #1 coffee shop's visit count** as the big number ("Starbucks · 84 visits"), with fast food as a bonus line. If you never buy coffee, that slide becomes your fast food slide instead.
+14. **Savage roasts habits only.** I wrote every line myself to the rules in the brief. Read through `src/data/copy.ts` once and delete anything that doesn't feel like your brand.
 
 ## Unsure about: please check against real exports
 

@@ -1,18 +1,10 @@
-import { useMemo } from 'react'
-import StatsPreview from '../components/StatsPreview'
-import { WRAPPED_YEAR } from '../config'
 import { CATEGORIES } from '../data/merchants'
 import type { CleanResult } from '../lib/clean'
 import { formatDate, formatMoney, plural } from '../lib/format'
-import { computeStats } from '../lib/stats'
 
-/**
- * TEMPORARY screen for Milestone 2 testing: shows exactly what we kept and how we sorted it.
- * Replaced by the story slides in Milestone 4.
- */
+/** "See every transaction": exactly what we counted and how we sorted it, so people can check our math. */
 export default function Review({ result, onBack, isSample }: { result: CleanResult; onBack: () => void; isSample?: boolean }) {
   const { txns, summary } = result
-  const stats = useMemo(() => computeStats(txns, WRAPPED_YEAR), [txns])
   const byCategory = CATEGORIES.map((c) => ({ c, total: txns.filter((t) => t.category === c).reduce((s, t) => s + t.amount, 0) }))
     .filter((x) => x.total !== 0)
     .sort((a, b) => b.total - a.total)
@@ -20,12 +12,10 @@ export default function Review({ result, onBack, isSample }: { result: CleanResu
 
   return (
     <main className="mx-auto min-h-dvh max-w-md px-5 pb-16 pt-6">
-      <button onClick={onBack} className="text-sm text-white/60">← Back</button>
-      <p className="mt-4 text-xs font-bold uppercase tracking-widest text-lime-300">{isSample ? 'Sample data · ' : ''}Behind the scenes · for testing</p>
+      <button onClick={onBack} className="text-sm text-white/60">← Back to my story</button>
+      <p className="mt-4 text-xs font-bold uppercase tracking-widest text-lime-300">{isSample ? 'Sample data · ' : ''}What we counted</p>
       <h1 className="mt-1 text-4xl font-black tracking-tight">{formatMoney(summary.total)}</h1>
       <p className="text-white/70">spent across {plural(summary.purchases, 'purchase')}{summary.refunds ? `, minus ${plural(summary.refunds, 'refund')}` : ''}.</p>
-
-      {stats && <StatsPreview s={stats} />}
 
       <h2 className="mt-8 text-sm font-bold uppercase tracking-widest text-white/50">By category</h2>
       <ul className="mt-3 flex flex-col gap-2">

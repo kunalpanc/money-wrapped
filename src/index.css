@@ -29,3 +29,27 @@ html, body, #root {
 @media (prefers-reduced-motion: reduce) {
   .blob, .blob-slow, .rise { animation: none; }
 }
+
+/* ---- Slides ---- */
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: none; }
+}
+.pop { animation: pop 0.6s cubic-bezier(.2,.9,.3,1.2) both; }
+
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.spin-slow { animation: spin-slow 40s linear infinite; }
+
+@keyframes slide-in {
+  from { opacity: 0; transform: scale(1.04); }
+  to { opacity: 1; transform: none; }
+}
+.slide-in { animation: slide-in 0.45s ease-out both; }
+
+@keyframes progress { from { width: 0%; } to { width: 100%; } }
+
+/* Exports and reduced motion: no animation, everything in its final place. */
+.no-anim *, .no-anim { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .pop, .spin-slow, .slide-in { animation: none; }
+}
