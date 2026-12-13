@@ -11,7 +11,7 @@ Code: https://github.com/kunalpanc/money-wrapped (private)
 - [x] **2. Parsing**: sample CSVs, bank detection, column mapper, cleaning, tests
 - [x] **3. Stats engine** + sample data demo
 - [x] **4. Slides UI**: story viewer, 13 slides, nice/savage, animations
-- [ ] 5. Export and share
+- [x] **5. Export and share**: 1080×1920 PNGs, save one or all, share on phones
 - [ ] 6. Polish
 - [ ] 7. Launch check
 
@@ -47,9 +47,23 @@ Code: https://github.com/kunalpanc/money-wrapped (private)
 - **"See every transaction"** link on the last slide (the old Behind the scenes screen, kept so people can check the math).
 - **213 tests** pass. Checked at 390px and 360px.
 
+## Done in Milestone 5
+
+- **Share button** (↑ icon, top right) on every slide, plus a big **Share my Wrapped** button on the last slide. Opening it pauses the story.
+- **Share sheet** with a preview of the image:
+  - **Share this slide**: opens the phone's share menu (Instagram, TikTok, Messages, Save Image…). Only shown where the browser supports it.
+  - **Save this slide**: downloads the PNG.
+  - **Share all 13 slides** on phones (on iPhone, "Save Images" puts them all in Photos), or **Save all** on computers (downloads them one by one).
+- **Images are exactly 1080×1920** (story size), checked in the browser. They look the same as the slide on screen, watermark included, with no animations half-finished.
+- **Made on the device.** The library (`html-to-image`) draws the slide into a picture inside the browser. I checked the Network tab while exporting: no requests except the app's own files.
+- The slide you're on is made first (ready almost instantly); the rest follow in the background (about 10 seconds for all 13 in testing).
+- **Paywall switch ready**: if `PAYWALL.lockFullExport` is turned on, images drop to 720×1280 until unlocked.
+- Fixed: very long numbers (like $83,353) touched the edge of the slide.
+- **215 tests** pass. Checked at 390px and 360px.
+
 ## Next
 
-Milestone 5: export and share (download this slide / all slides as 1080×1920 PNGs, Web Share API on phones).
+Milestone 6: polish. That means the "How to get your file" page with steps for each bank, a privacy page, plain-English errors everywhere, testing on real phones, and a speed check.
 
 ## Decisions I made (tell me if you disagree)
 
@@ -70,6 +84,9 @@ Milestone 5: export and share (download this slide / all slides as 1080×1920 PN
 13. **Coffee slide shows your #1 coffee shop's visit count** as the big number ("Starbucks · 84 visits"), with fast food as a bonus line. If you never buy coffee, that slide becomes your fast food slide instead.
 14. **Savage roasts habits only.** I wrote every line myself to the rules in the brief. Read through `src/data/copy.ts` once and delete anything that doesn't feel like your brand.
 
+15. **No .zip for "save all".** Phones can't open zip files easily, so on phones we use the share menu; computers download the images one by one (the browser may ask once to allow multiple downloads).
+16. **Shared images don't include a link or caption.** On iPhone, adding text to a share can hide the "Save Image" option. The watermark carries the site name instead.
+
 ## Unsure about: please check against real exports
 
 When you have real files (with personal info removed), these are what I most want to verify:
@@ -86,5 +103,8 @@ When you have real files (with personal info removed), these are what I most wan
 10. **The exact wording of card payments** in checking accounts ("Payment to Chase card ending in 1234", "APPLECARD GSBANK PAYMENT", etc.). If one slips through, spending gets counted twice, so this matters most.
 
 ## Open questions
+
+- **Please test sharing on your actual phone.** I can't open a real iPhone/Android share menu from here, so this is the one part I couldn't check myself.
+
 
 1. **Domain / final name.** The watermark currently says `moneywrapped.app` as a placeholder.

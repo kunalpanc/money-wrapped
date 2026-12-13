@@ -17,7 +17,7 @@ function Big({ big, color, animate }: { big: BigNumber; color: string; animate: 
   const v = useCountUp(big.value, { enabled: animate })
   const final = formatBig(big, big.value)
   // Shrink long numbers so they always fit on one line.
-  const size = Math.min(25, 160 / final.length)
+  const size = Math.min(25, 132 / final.length)
   return (
     <p className="pop font-black leading-none tracking-[-0.05em] tabular-nums" style={{ fontSize: `${size}cqw`, color, animationDelay: '120ms' }}>
       {formatBig(big, v)}
