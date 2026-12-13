@@ -23,7 +23,12 @@ export const MINIMUMS = {
   investAmount: 100,
 }
 
-export const INVEST = { rate: 0.08, years: 10 }
+/**
+ * "If you had invested it" slide. Decided Dec 13, 2026: show "every year"
+ * (you invest this year's amount at the start of each of the next 10 years: the habit continues).
+ * Change mode to 'once' to show a single one-time investment instead.
+ */
+export const INVEST: { rate: number; years: number; mode: 'every-year' | 'once' } = { rate: 0.08, years: 10, mode: 'every-year' }
 
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] as const
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] as const
@@ -70,7 +75,17 @@ export interface Stats {
   personality: Personality & { score: number }
   metrics: Record<PersonalityMetric, number>
 
-  invest?: { base: string; amount: number; rate: number; years: number; oneTime: number; everyYear: number }
+  invest?: {
+    base: string
+    amount: number
+    rate: number
+    years: number
+    mode: 'every-year' | 'once'
+    /** The number the slide shows (depends on INVEST.mode). */
+    grown: number
+    oneTime: number
+    everyYear: number
+  }
 }
 
 const DAY = 86_400_000
@@ -230,6 +245,7 @@ export function computeStats(txns: Txn[], year: number, random = Math.random): S
       ...INVEST,
       oneTime: growOneTime(investBase.amount),
       everyYear: growEveryYear(investBase.amount),
+      grown: INVEST.mode === 'once' ? growOneTime(investBase.amount) : growEveryYear(investBase.amount),
     },
   }
 }

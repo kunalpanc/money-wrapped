@@ -34,6 +34,7 @@ describe('sample data demo', () => {
     expect(s.personality.name).toBe('The DoorDash Diplomat')
     expect(s.foodDelivery?.comparison?.text).toBe('3 months of rent in Raleigh')
     expect(s.biggestPurchase.merchant).toBe('Best Buy')
+    expect(s.invest?.grown).toBe(83353.21)
   })
 
   it('detects the Netflix price increase and the cancelled Hulu', () => {

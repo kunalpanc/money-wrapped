@@ -81,7 +81,7 @@ describe('computeStats', () => {
   })
 
   it('slide 11: investing uses food delivery', () => {
-    expect(s.invest).toMatchObject({ base: 'Food delivery', amount: 100, oneTime: 215.89, everyYear: 1564.55 })
+    expect(s.invest).toMatchObject({ base: 'Food delivery', amount: 100, oneTime: 215.89, everyYear: 1564.55, mode: 'every-year', grown: 1564.55 })
   })
 
   it('returns null with no spending', () => {

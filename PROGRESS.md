@@ -53,6 +53,7 @@ Milestone 4: the story slides (full screen, swipe/tap, progress bar, nice/savage
 8. **Bills are left out of "Top category", "#1 merchant" and "Top 5"** (they still count in your total). "Your #1 merchant: Verizon" is boring and rent would win every time.
 9. **Subscriptions only look at subscription-type categories** (streaming, apps, gyms, shopping, entertainment). Phone, internet and utility bills don't count as subscriptions.
 10. **Busiest day of the week = the day with the most money spent** (not the most purchases).
+11. **"If you had invested it" shows "invested every year"** (Kunal decided, Dec 13): this year's amount invested at the start of each of the next 10 years at 8%. Demo: $5,328 → about $83,350. Switch with `INVEST.mode` in `src/lib/stats.ts`.
 
 ## Unsure about: please check against real exports
 
@@ -72,7 +73,3 @@ When you have real files (with personal info removed), these are what I most wan
 ## Open questions
 
 1. **Domain / final name.** The watermark currently says `moneywrapped.app` as a placeholder.
-2. **"If you had invested it" slide: once, or every year?** For the demo's $5,328 of delivery at 8% for 10 years:
-   - invested **once** → about **$11,500**
-   - invested **every year** (the habit continues) → about **$83,350**
-   Both are calculated; you pick which the slide shows.

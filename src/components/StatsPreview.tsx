@@ -19,7 +19,7 @@ export default function StatsPreview({ s }: { s: Stats }) {
     ['8 · Biggest purchase', `${s.biggestPurchase.merchant}: ${formatMoney(s.biggestPurchase.amount, { cents: true })} on ${formatDate(s.biggestPurchase.date)}`],
     ['9 · Priciest month / day', s.topMonth && `${s.topMonth.name} (${formatMoney(s.topMonth.total)}). Biggest spending day: ${s.busiestDay.name}s.`],
     ['10 · Personality', `${s.personality.name}: ${s.personality.description}`],
-    ['11 · If you had invested it', s.invest && `${formatMoney(s.invest.amount)} of ${s.invest.base.toLowerCase()} at 8% for 10 years: ${formatMoney(s.invest.oneTime)} (once) or ${formatMoney(s.invest.everyYear)} (every year)`],
+    ['11 · If you had invested it', s.invest && `${formatMoney(s.invest.amount)} of ${s.invest.base.toLowerCase()} invested every year for 10 years at 8%: ${formatMoney(s.invest.grown)}. (Illustration only, not financial advice.)`],
   ]
   return (
     <section className="mt-8">
