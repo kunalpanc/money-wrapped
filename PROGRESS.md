@@ -9,7 +9,7 @@ Code: https://github.com/kunalpanc/money-wrapped (private)
 
 - [x] **1. Setup**: Vite + React + TS, Tailwind, folders, README, landing page, live on Vercel
 - [x] **2. Parsing**: sample CSVs, bank detection, column mapper, cleaning, tests
-- [ ] 3. Stats engine + sample data demo
+- [x] **3. Stats engine** + sample data demo
 - [ ] 4. Slides UI
 - [ ] 5. Export and share
 - [ ] 6. Polish
@@ -25,9 +25,20 @@ Code: https://github.com/kunalpanc/money-wrapped (private)
 - **Temporary "Behind the scenes" screen** after Continue: totals by category and every kept transaction. It's there so we can check accuracy; the slides replace it in Milestone 4.
 - **Tests**: 150+ unit tests. Every sample file's total is checked against hand-calculated numbers.
 
+## Done in Milestone 3
+
+- **Stats engine** (`src/lib/stats.ts`): every number for slides 1–11. Each slide's data is skipped automatically when there isn't enough (minimums are at the top of the file: e.g. 5 coffee visits, 3 delivery orders).
+- **Subscriptions** (`src/lib/subscriptions.ts`): same merchant + similar price + monthly or weekly timing. Handles price increases (Netflix $15.49 → $17.99 counts as one), two plans from one company (iCloud + Apple Music), cancelled subscriptions (counted in the yearly total, not the monthly), and ignores your weekly latte and your phone bill.
+- **Comparisons** (`src/data/benchmarks.ts`, editable): "That's 3 months of rent in Raleigh". Only used when the count comes out between 2 and 99.
+- **Personalities** (`src/data/personalities.ts`, editable): 8 types + The Quiet Saver fallback. Each has a simple rule (e.g. DoorDash Diplomat = food delivery is 10%+ of spending).
+- **Investing** math: 8% a year for 10 years, both "invested once" and "invested every year".
+- **Sample data demo**: "Try it with sample data" now works. It's a made-up year (701 purchases, $27,788) generated from a fixed seed, so **the numbers are the same every time** (good for recordings). It goes through the same cleaning as real uploads.
+- The Behind the scenes screen now shows each slide's numbers as text, so you can check the math.
+- **188 tests** pass.
+
 ## Next
 
-Milestone 3: stats engine (all the numbers for the 12 slides) + a big realistic sample dataset for "Try it with sample data".
+Milestone 4: the story slides (full screen, swipe/tap, progress bar, nice/savage text, animations, count-up numbers).
 
 ## Decisions I made (tell me if you disagree)
 
@@ -38,6 +49,10 @@ Milestone 3: stats engine (all the numbers for the 12 slides) + a big realistic 
 5. **Rent and utilities paid by card or bank are kept** (as "Bills and utilities").
 6. **Refunds with no matching purchase this year are dropped** (e.g. refunded in Feb for something bought last December).
 7. **Same row in two different files = duplicate.** Two identical rows in one file are both kept (two $5 coffees on the same day is real).
+
+8. **Bills are left out of "Top category", "#1 merchant" and "Top 5"** (they still count in your total). "Your #1 merchant: Verizon" is boring and rent would win every time.
+9. **Subscriptions only look at subscription-type categories** (streaming, apps, gyms, shopping, entertainment). Phone, internet and utility bills don't count as subscriptions.
+10. **Busiest day of the week = the day with the most money spent** (not the most purchases).
 
 ## Unsure about: please check against real exports
 
@@ -57,3 +72,7 @@ When you have real files (with personal info removed), these are what I most wan
 ## Open questions
 
 1. **Domain / final name.** The watermark currently says `moneywrapped.app` as a placeholder.
+2. **"If you had invested it" slide: once, or every year?** For the demo's $5,328 of delivery at 8% for 10 years:
+   - invested **once** → about **$11,500**
+   - invested **every year** (the habit continues) → about **$83,350**
+   Both are calculated; you pick which the slide shows.
