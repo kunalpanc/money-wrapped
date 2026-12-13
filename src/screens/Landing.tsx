@@ -23,13 +23,13 @@ export default function Landing({ onNavigate }: { onNavigate: (s: Screen) => voi
         </header>
 
         <div className="py-10">
-          <h1 className="rise text-[3.4rem] font-black leading-[0.92] tracking-tighter sm:text-7xl" style={{ animationDelay: '80ms' }}>
+          <h1 className="rise-solid text-[3.4rem] font-black leading-[0.92] tracking-tighter sm:text-7xl" style={{ animationDelay: '80ms' }}>
             Your {WRAPPED_YEAR} money,{' '}
             <span className="bg-gradient-to-r from-lime-300 via-yellow-200 to-fuchsia-300 bg-clip-text text-transparent">
               wrapped.
             </span>
           </h1>
-          <p className="rise mt-6 text-lg leading-snug text-white/80" style={{ animationDelay: '160ms' }}>
+          <p className="rise-solid mt-6 text-lg leading-snug text-white/80" style={{ animationDelay: '160ms' }}>
             See where every dollar went. Free. No login. Your data never leaves your phone.
           </p>
         </div>
