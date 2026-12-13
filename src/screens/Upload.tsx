@@ -27,7 +27,12 @@ async function readFile(file: File, existing: Entry[]): Promise<Entry> {
   const id = `file${nextId++}`
   const base = { id, name: file.name, text: '', txns: [] as RawTxn[] }
   if (file.size > MAX_BYTES) return { ...base, status: 'error', message: 'This file is too big (over 20 MB). Try downloading just 2026.' }
-  const text = await file.text()
+  let text: string
+  try {
+    text = await file.text()
+  } catch {
+    return { ...base, status: 'error', message: 'We couldn’t open this file. Try downloading it from your bank again.' }
+  }
   if (existing.some((e) => e.text === text)) return { ...base, status: 'error', message: 'You already added this file.' }
   const r = importCsvText(text, file.name, id)
   if (r.status === 'error') return { ...base, text, status: 'error', message: r.message }
@@ -49,7 +54,7 @@ function skippedLine(s: CleanSummary['skipped']): string {
   return `We left out ${list}, so nothing gets counted twice.`
 }
 
-export default function Upload({ onBack, onDone }: { onBack: () => void; onDone: (r: CleanResult) => void }) {
+export default function Upload({ onBack, onDone, onGuide }: { onBack: () => void; onDone: (r: CleanResult) => void; onGuide: () => void }) {
   const [entries, setEntries] = useState<Entry[]>([])
   const [mapping, setMapping] = useState<Entry | null>(null)
   const [dragging, setDragging] = useState(false)
@@ -60,7 +65,13 @@ export default function Upload({ onBack, onDone }: { onBack: () => void; onDone:
     if (!list || list.length === 0) return
     setBusy(true)
     const added: Entry[] = []
-    for (const f of Array.from(list)) added.push(await readFile(f, [...entries, ...added]))
+    for (const f of Array.from(list)) {
+      try {
+        added.push(await readFile(f, [...entries, ...added]))
+      } catch {
+        added.push({ id: `file${nextId++}`, name: f.name, text: '', txns: [], status: 'error', message: 'Something went wrong reading this file. Make sure it’s the CSV from your bank.' })
+      }
+    }
     setEntries((prev) => [...prev, ...added])
     setBusy(false)
     const first = added.find((e) => e.status === 'needs-mapping')
@@ -91,6 +102,9 @@ export default function Upload({ onBack, onDone }: { onBack: () => void; onDone:
       <p className="mt-3 text-white/70">
         Add a CSV from each account you spend from: checking, credit cards, all of them. Your files stay on this device.
       </p>
+      <button onClick={onGuide} className="mt-3 text-sm font-bold text-lime-300 underline underline-offset-4">
+        Don’t have your file yet? Here’s how to get it →
+      </button>
 
       <label
         onDragOver={(e) => { e.preventDefault(); setDragging(true) }}
@@ -125,7 +139,11 @@ export default function Upload({ onBack, onDone }: { onBack: () => void; onDone:
                       {e.guessed && <> · <button className="underline" onClick={() => setMapping(e)}>we guessed the columns, check?</button></>}
                     </p>
                   )}
-                  {e.status === 'error' && <p className="text-sm text-rose-200">{e.message}</p>}
+                  {e.status === 'error' && (
+                    <p className="text-sm text-rose-200">
+                      {e.message} <button onClick={onGuide} className="font-bold underline">How to get the right file</button>
+                    </p>
+                  )}
                   {e.status === 'needs-mapping' && (
                     <button onClick={() => setMapping(e)} className="mt-1 text-sm font-bold text-lime-300 underline">
                       We don’t recognize this bank. Help us read it →

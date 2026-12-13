@@ -47,13 +47,14 @@ export default function Landing({ onNavigate }: { onNavigate: (s: Screen) => voi
           >
             Use my bank file
           </button>
-          <a href="#privacy" className="mt-2 text-center text-sm text-white/60 underline underline-offset-4">
-            How is my data private?
-          </a>
+          <div className="mt-2 flex justify-center gap-5 text-sm text-white/60">
+            <button onClick={() => onNavigate('guide')} className="underline underline-offset-4">How to get your file</button>
+            <button onClick={() => onNavigate('privacy')} className="underline underline-offset-4">Is this private?</button>
+          </div>
         </div>
       </section>
 
-      <section id="privacy" className="relative mx-auto max-w-md px-6 pb-16">
+      <section className="relative mx-auto max-w-md px-6 pb-16">
         <h2 className="text-3xl font-black tracking-tight">Private by design.</h2>
         <ul className="mt-6 flex flex-col gap-4">
           {PRIVACY_POINTS.map((p) => (
@@ -66,6 +67,9 @@ export default function Landing({ onNavigate }: { onNavigate: (s: Screen) => voi
             </li>
           ))}
         </ul>
+        <button onClick={() => onNavigate('privacy')} className="mt-5 w-full rounded-full border border-white/25 px-5 py-3 font-bold text-white/85 active:scale-[0.97]">
+          Read the full privacy page
+        </button>
         <p className="mt-8 text-xs leading-relaxed text-white/50">
           Just for fun. Not financial advice. Not affiliated with Spotify or any bank.
         </p>
