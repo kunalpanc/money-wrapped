@@ -1,0 +1,29 @@
+/* Shared look for both LinkedIn banners. Sizes are in "u" = 1% of banner height via --h. */
+body { background: var(--ink); position: relative; overflow: hidden; }
+.bg .blob:nth-child(1) { background: #a21caf; opacity: .55; }
+.bg .blob:nth-child(2) { background: #4f46e5; opacity: .5; }
+.bg .blob:nth-child(3) { background: #65a30d; opacity: .35; }
+.copy { position: absolute; top: 50%; transform: translateY(-50%); }
+.kicker { font-weight: 800; text-transform: uppercase; letter-spacing: .28em; color: rgba(255,255,255,.7); }
+.headline { font-weight: 900; color: #fff; letter-spacing: -0.045em; line-height: .92; white-space: nowrap; }
+.headline .w { background: linear-gradient(90deg, var(--lime), #fef08a 55%, #f0abfc); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sub { color: rgba(255,255,255,.72); font-weight: 600; white-space: nowrap; }
+.sub b { color: var(--lime); font-weight: 800; }
+
+/* Mini story slides */
+.cards { position: absolute; }
+.card { position: absolute; width: var(--cw); aspect-ratio: 9/16; border-radius: calc(var(--cw) * .09); overflow: hidden;
+  box-shadow: 0 calc(var(--cw)*.08) calc(var(--cw)*.25) rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.12);
+  padding: calc(var(--cw)*.16) calc(var(--cw)*.09) 0; font-size: calc(var(--cw) * .01); }
+.card .bars { position: absolute; top: calc(var(--cw)*.05); left: calc(var(--cw)*.06); right: calc(var(--cw)*.06); display: flex; gap: calc(var(--cw)*.025); }
+.card .bars i { flex: 1; height: calc(var(--cw)*.018); border-radius: 9px; background: rgba(255,255,255,.4); }
+.card .bars i.on { background: #fff; }
+.card .k { font-size: 6.2em; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; opacity: .85; }
+.card .t { font-size: 13em; font-weight: 900; letter-spacing: -.04em; line-height: .95; margin-top: calc(var(--cw)*.28); }
+.card .n { font-weight: 900; letter-spacing: -.05em; line-height: 1; margin-top: calc(var(--cw)*.03); }
+.card .d { font-size: 7em; font-weight: 700; opacity: .85; margin-top: calc(var(--cw)*.03); }
+.card .e { font-size: 22em; line-height: 1; margin-top: calc(var(--cw)*.2); }
+.c1 { background: linear-gradient(160deg,#d9f99d 0%,#4ade80 55%,#16a34a 100%); color: #052e16; }
+.c2 { background: linear-gradient(160deg,#f472b6 0%,#a855f7 55%,#6d28d9 100%); color: #fff; }
+.c3 { background: linear-gradient(160deg,#fdba74 0%,#f97316 45%,#e11d48 100%); color: #fff; }
+.c2 .n { color: #fde047; } .c3 .n { color: #fef9c3; }

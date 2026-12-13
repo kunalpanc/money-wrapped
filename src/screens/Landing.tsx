@@ -18,7 +18,8 @@ export default function Landing({ onNavigate }: { onNavigate: (s: Screen) => voi
       </div>
 
       <section className="relative mx-auto flex min-h-dvh max-w-md flex-col justify-between px-6 pb-10 pt-8">
-        <header className="rise text-sm font-bold uppercase tracking-[0.25em] text-white/80">
+        <header className="rise flex items-center gap-3 text-sm font-bold uppercase tracking-[0.25em] text-white/80">
+          <img src="/favicon.svg" alt="" width="32" height="32" className="h-8 w-8" />
           Money Wrapped
         </header>
 
